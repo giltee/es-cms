@@ -1,0 +1,20 @@
+export type CognitoIdTokenPayload = {
+  eb_id: string;
+  at_hash: string;
+  sub: string;
+  email_verified: boolean;
+  iss: string;
+  phone_number_verified: boolean;
+  "cognito:username": string;
+  origin_jti: string;
+  aud: string;
+  event_id: string;
+  token_use: "id";
+  auth_time: number;
+  phone_number: string;
+  exp: number;
+  app_roles: string[];
+  iat: number;
+  jti: string;
+  email: string;
+};
