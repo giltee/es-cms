@@ -76,18 +76,6 @@ export class AuthService {
     sessionStorage.removeItem(this.exchangeCompleteKey);
   }
 
-  /* Security check for ecobattery emails */
-  checkEcoBatteryEmail(): boolean {
-    // decode the token
-    const decode = this.decodeToken(this.getIdToken() ?? "");
-
-    if (this.execptions.includes(decode?.email)) {
-      return true;
-    }
-
-    return true;
-  }
-
   /** Refresh tokens using the refresh_token grant */
   async refreshTokens(): Promise<TokenResponse> {
     const refreshToken = localStorage.getItem(this.refreshTokenKey);
@@ -177,5 +165,10 @@ export class AuthService {
       clearInterval(this.autoRefreshInterval);
       this.autoRefreshInterval = null;
     }
+  }
+
+  getRoles() {
+    const tokenDecoded = this.decodeToken(this.getIdToken() ?? "");
+    return tokenDecoded["cognito:groups"];
   }
 }

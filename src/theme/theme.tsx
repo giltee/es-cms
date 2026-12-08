@@ -177,6 +177,61 @@ const theme = createTheme({
         },
       },
     },
+    MuiTooltip: {
+      defaultProps: {
+        arrow: true,
+      },
+      styleOverrides: {
+        tooltip: ({ theme }) => ({
+          backgroundColor: theme.palette.grey[800],
+          color: theme.palette.common.white,
+          fontSize: 14,
+          padding: `${spacing.sm}px ${spacing.lg}px`,
+          borderRadius: 8,
+        }),
+        arrow: ({ theme }) => ({
+          color: theme.palette.grey[800],
+        }),
+      },
+    },
+
+    MuiDialog: {
+      styleOverrides: {
+        paper: ({ theme }) => ({
+          backgroundColor: theme.palette.background.paper,
+          backgroundImage: "none", // Removes the dark-mode elevation overlay
+          border: `1px solid ${theme.palette.divider}`,
+          borderRadius: 12,
+        }),
+      },
+    },
+
+    MuiDialogTitle: {
+      styleOverrides: {
+        root: ({ theme }) => ({
+          color: theme.palette.primary.main, // Your yellow header color
+          fontWeight: 600,
+          padding: spacing.lg,
+          transformText: "uppercase",
+        }),
+      },
+    },
+
+    MuiDialogContent: {
+      styleOverrides: {
+        root: {
+          padding: spacing.lg,
+        },
+      },
+    },
+
+    MuiDialogActions: {
+      styleOverrides: {
+        root: {
+          padding: `${spacing.sm}px ${spacing.lg}px`,
+        },
+      },
+    },
   },
 });
 

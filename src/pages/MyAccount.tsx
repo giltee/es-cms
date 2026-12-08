@@ -28,7 +28,7 @@ export default function MyAccount() {
   };
 
   return (
-    <Page title={`Welcome ${user.email}`}>
+    <Page title={`Welcome ${user.email}`} error="">
       <Box sx={{ display: "flex", justifyContent: "right", margin: "6px 0" }}>
         <Button onClick={copyTextToClipboard} variant="outlined">
           copy token

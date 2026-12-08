@@ -23,6 +23,7 @@ import LogoutOutlinedIcon from "@mui/icons-material/LogoutOutlined";
 import { AuthService } from "../../lib/auth";
 import { routes } from "../../App";
 import { Text } from "../../components/";
+import AlertMessage from "../AlertMessage/AlertMessage";
 const drawerWidth = 240;
 
 const domain = import.meta.env.VITE_COGNITO_DOMAIN;
@@ -33,10 +34,12 @@ const AdminLayout = ({
   title,
   children,
   tutorial,
+  error,
 }: {
   title?: string;
   children: React.ReactNode;
   tutorial?: React.ReactNode;
+  error: string;
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const navigate = useNavigate();
@@ -64,12 +67,6 @@ const AdminLayout = ({
     // If no token, bounce
     if (!localStorage.getItem("access_token")) {
       window.location.href = logoutUri;
-      return;
-    }
-
-    // No ecobattery email, bounce
-    if (!auth.checkEcoBatteryEmail()) {
-      logout();
       return;
     }
 
@@ -175,6 +172,10 @@ const AdminLayout = ({
         }}
       >
         <Toolbar />
+        {error && (
+          <AlertMessage title="Error" message={error} severity="error" />
+        )}
+
         {children}
       </Box>
     </Box>

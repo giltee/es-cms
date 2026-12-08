@@ -1,7 +1,8 @@
 // src/components/TextArea.tsx
 import React from "react";
-import { Box, Typography, useTheme } from "@mui/material";
+import { Box, useTheme } from "@mui/material";
 import { spacing } from "../../theme/spacing";
+import Text from "../Text/Text";
 
 export interface CardBasicProps {
   /** optional title of the card */
@@ -25,7 +26,8 @@ const CardBasic: React.FC<CardBasicProps> = ({
     <Box
       sx={{
         backgroundColor: color ?? theme.palette.background.card,
-        padding: spacing.sm,
+        padding: spacing.xxs,
+        borderRadius: spacing.xxxs,
       }}
     >
       {title && (
@@ -36,7 +38,7 @@ const CardBasic: React.FC<CardBasicProps> = ({
             display: "flex",
           }}
         >
-          <Typography variant="h5">{title}</Typography>
+          <Text variant="h5">{title}</Text>
           <Box sx={{ marginLeft: "auto" }}>{rightTitle && rightTitle}</Box>
         </Box>
       )}

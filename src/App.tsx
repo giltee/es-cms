@@ -5,7 +5,13 @@ import HomeIcon from "@mui/icons-material/Home";
 
 import "./App.css";
 import MyAccount from "./pages/MyAccount";
-import { AccountCircleOutlined } from "@mui/icons-material";
+import {
+  AccountCircleOutlined,
+  FileCopyOutlined,
+  Groups2Outlined,
+} from "@mui/icons-material";
+import Users from "./pages/Users";
+import Files from "./pages/Files";
 
 const domain = import.meta.env.VITE_COGNITO_DOMAIN;
 const clientId = import.meta.env.VITE_COGNITO_CLIENT_ID;
@@ -44,6 +50,22 @@ export const routes = [
     type: "admin",
     icon: <AccountCircleOutlined />,
     id: "step-2",
+  },
+  {
+    path: "/files",
+    label: "Files",
+    component: <Files />,
+    type: "admin",
+    icon: <FileCopyOutlined />,
+    id: "step-3",
+  },
+  {
+    path: "/users",
+    label: "Users",
+    component: <Users />,
+    type: "admin",
+    icon: <Groups2Outlined />,
+    id: "step-3",
   },
 ];
 
